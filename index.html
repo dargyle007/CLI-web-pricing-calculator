@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Leadership Institute - Pricing Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        .best-value {
+            border: 3px solid #10B981;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            transform: scale(1.02);
+        }
+        .slider-track {
+            background: linear-gradient(to right, #3B82F6 0%, #10B981 100%);
+        }
+        .toggle-switch {
+            transition: all 0.3s ease;
+        }
+        .enterprise-highlight {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                    Cyber Leadership Institute
+                </h1>
+                <p class="text-xl text-gray-600 mb-8">
+                    Choose the perfect plan for your cybersecurity leadership journey
+                </p>
+                
+                <!-- User Slider -->
+                <div class="bg-white rounded-lg p-6 shadow-lg mb-8 max-w-4xl mx-auto">
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Number of Users</label>
+                        <div class="relative">
+                            <input type="range" id="userSlider" min="1" max="100" value="12" 
+                                   class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-track">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>1 user</span>
+                                <span id="currentUsers" class="text-lg font-semibold text-blue-600">12 users</span>
+                                <span>100 users</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Billing Toggle -->
+                    <div class="flex items-center justify-center mb-6">
+                        <span class="mr-3 text-sm font-medium text-gray-700">Monthly</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="billingToggle" class="sr-only" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 toggle-switch"></div>
+                        </label>
+                        <span class="ml-3 text-sm font-medium text-gray-700">Annual</span>
+                        <span class="ml-2 text-xs text-green-600 font-medium">(Save up to 17%)</span>
+                    </div>
+                    
+                    <!-- Program Toggles -->
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="clpToggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">
+                                <i class="fas fa-shield-alt text-blue-500 mr-1"></i>
+                                Include CLP Program ($1,900 value)
+                            </span>
+                        </label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="cstpToggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">
+                                <i class="fas fa-cogs text-green-500 mr-1"></i>
+                                Include CSTP Program ($1,900 value)
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Free Plan -->
+                <div id="freeCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Free</h3>
+                        <div class="text-4xl font-bold text-gray-900 mb-2">$0</div>
+                        <div class="text-gray-600">Forever</div>
+                    </div>
+                    
+                    <div id="freeBreakdown" class="mb-6 text-sm text-gray-600">
+                        <div>Platform Access: $0</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Community Hub Access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">CISO Playbook Series</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Security News Feed</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Quarterly Community Calls</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span class="text-sm text-gray-400">Premium Resources</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span class="text-sm text-gray-400">Program Discounts</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-100 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors">
+                        Start Free
+                    </button>
+                </div>
+
+                <!-- Individual Plan -->
+                <div id="individualCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative">
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Individual</h3>
+                        <div class="text-4xl font-bold text-blue-600 mb-2" id="individualPrice">$240</div>
+                        <div class="text-gray-600" id="individualPeriod">per year</div>
+                    </div>
+                    
+                    <div id="individualBreakdown" class="mb-6 text-sm text-gray-600">
+                        <!-- Dynamic content -->
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">All Free Features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Premium Resource Library</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">25% Program Discounts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Threat Intelligence Feed</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Member Surveys</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-times text-red-500 mr-2"></i>
+                            <span class="text-sm text-gray-400">Team Features</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                        Choose Individual
+                    </button>
+                </div>
+
+                <!-- Team Plan -->
+                <div id="teamCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative">
+                    <div id="teamBadge" class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-1 rounded-full text-sm font-semibold hidden">
+                        BEST VALUE
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Team</h3>
+                        <div class="text-4xl font-bold text-green-600 mb-2" id="teamPrice">$588</div>
+                        <div class="text-gray-600" id="teamPeriod">per user/year</div>
+                    </div>
+                    
+                    <div id="teamBreakdown" class="mb-6 text-sm text-gray-600">
+                        <!-- Dynamic content -->
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">All Individual Features</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">50% Program Discounts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Team Admin & Reporting</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Dedicated Support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            <span class="text-sm">Simplified Billing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-star text-yellow-500 mr-2"></i>
+                            <span class="text-sm font-medium text-green-600" id="teamComplimentary">FREE: Complimentary Program Seats</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">
+                        Choose Team
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div id="enterpriseCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative enterprise-highlight text-white">
+                    <div id="enterpriseBadge" class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-semibold hidden">
+                        BEST VALUE
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="text-xl font-semibold mb-2">Enterprise Advantage</h3>
+                        <div class="text-4xl font-bold mb-2">Unlimited</div>
+                        <div class="text-purple-100">Value & Savings</div>
+                    </div>
+                    
+                    <div id="enterpriseBreakdown" class="mb-6 text-sm text-purple-100">
+                        <div class="font-medium text-yellow-300">
+                            <i class="fas fa-trophy mr-1"></i>
+                            Maximum ROI Solution
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-infinity text-yellow-300 mr-2"></i>
+                            <span class="text-sm">Unlimited Program Access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-user-tie text-yellow-300 mr-2"></i>
+                            <span class="text-sm">Dedicated Account Manager</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-chart-line text-yellow-300 mr-2"></i>
+                            <span class="text-sm">Advanced Analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-shield-alt text-yellow-300 mr-2"></i>
+                            <span class="text-sm">Enhanced Security</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-cog text-yellow-300 mr-2"></i>
+                            <span class="text-sm">Custom Integrations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-star text-yellow-300 mr-2"></i>
+                            <span class="text-sm">Priority Support</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-white text-purple-700 font-semibold py-2 px-4 rounded-lg hover:bg-purple-50 transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const userSlider = document.getElementById('userSlider');
+        const currentUsers = document.getElementById('currentUsers');
+        const billingToggle = document.getElementById('billingToggle');
+        const clpToggle = document.getElementById('clpToggle');
+        const cstpToggle = document.getElementById('cstpToggle');
+
+        function updatePricing() {
+            const userCount = parseInt(userSlider.value);
+            const isAnnual = billingToggle.checked;
+            const includeCLP = clpToggle.checked;
+            const includeCSTP = cstpToggle.checked;
+
+            // Update user count display
+            currentUsers.textContent = userCount === 1 ? '1 user' : `${userCount} users`;
+
+            // Determine best value
+            let bestValue = 'individual';
+            if (userCount >= 22) {
+                bestValue = 'enterprise';
+            } else if (userCount >= 3) {
+                bestValue = 'team';
+            }
+
+            // Update badges
+            document.getElementById('teamBadge').classList.toggle('hidden', bestValue !== 'team');
+            document.getElementById('enterpriseBadge').classList.toggle('hidden', bestValue !== 'enterprise');
+            document.getElementById('teamCard').classList.toggle('best-value', bestValue === 'team');
+            document.getElementById('enterpriseCard').classList.toggle('best-value', bestValue === 'enterprise');
+
+            // Update Free Plan
+            updateFreePlan(includeCLP, includeCSTP);
+
+            // Update Individual Plan  
+            updateIndividualPlan(userCount, isAnnual, includeCLP, includeCSTP);
+
+            // Update Team Plan
+            updateTeamPlan(userCount, isAnnual, includeCLP, includeCSTP);
+
+            // Update Enterprise Plan
+            updateEnterprisePlan(userCount, isAnnual, includeCLP, includeCSTP);
+        }
+
+        function updateFreePlan(includeCLP, includeCSTP) {
+            let breakdown = '<div>Platform Access: $0</div>';
+            
+            if (includeCLP) {
+                breakdown += '<div>+ $1,900 CLP (no discount)</div>';
+            }
+            if (includeCSTP) {
+                breakdown += '<div>+ $1,900 CSTP (no discount)</div>';
+            }
+
+            document.getElementById('freeBreakdown').innerHTML = breakdown;
+        }
+
+        function updateIndividualPlan(userCount, isAnnual, includeCLP, includeCSTP) {
+            const basePrice = 240;
+            const monthlyBase = 24;
+            const clpPrice = 1425; // 25% discount
+            const cstpPrice = 1425; // 25% discount
+            const clpMonthly = Math.ceil(clpPrice / 12);
+            const cstpMonthly = Math.ceil(cstpPrice / 12);
+
+            if (isAnnual) {
+                document.getElementById('individualPrice').textContent = `$${basePrice}`;
+                document.getElementById('individualPeriod').textContent = 'per user/year';
+                
+                let breakdown = `<div>Platform: ${userCount} × $${basePrice} = $${(userCount * basePrice).toLocaleString()}/year</div>`;
+                let totalCost = userCount * basePrice;
+                
+                if (includeCLP) {
+                    const clpTotal = userCount * clpPrice;
+                    breakdown += `<div>+ CLP: ${userCount} × $${clpPrice} = $${clpTotal.toLocaleString()}</div>`;
+                    totalCost += clpTotal;
+                }
+                if (includeCSTP) {
+                    const cstpTotal = userCount * cstpPrice;
+                    breakdown += `<div>+ CSTP: ${userCount} × $${cstpPrice} = $${cstpTotal.toLocaleString()}</div>`;
+                    totalCost += cstpTotal;
+                }
+                
+                breakdown += `<div class="font-semibold mt-2">Total: $${totalCost.toLocaleString()}/year</div>`;
+                document.getElementById('individualBreakdown').innerHTML = breakdown;
+            } else {
+                document.getElementById('individualPrice').textContent = `$${monthlyBase}`;
+                document.getElementById('individualPeriod').textContent = 'per user/month';
+                
+                let breakdown = `<div>Platform: ${userCount} × $${monthlyBase} = $${(userCount * monthlyBase).toLocaleString()}/month</div>`;
+                let totalCost = userCount * monthlyBase;
+                
+                if (includeCLP) {
+                    const clpTotal = userCount * clpMonthly;
+                    breakdown += `<div>+ CLP: ${userCount} × $${clpMonthly} = $${clpTotal.toLocaleString()}/month</div>`;
+                    totalCost += clpTotal;
+                }
+                if (includeCSTP) {
+                    const cstpTotal = userCount * cstpMonthly;
+                    breakdown += `<div>+ CSTP: ${userCount} × $${cstpMonthly} = $${cstpTotal.toLocaleString()}/month</div>`;
+                    totalCost += cstpTotal;
+                }
+                
+                breakdown += `<div class="font-semibold mt-2">Total: $${totalCost.toLocaleString()}/month</div>`;
+                document.getElementById('individualBreakdown').innerHTML = breakdown;
+            }
+        }
+
+        function updateTeamPlan(userCount, isAnnual, includeCLP, includeCSTP) {
+            const basePrice = 588;
+            const monthlyBase = 49;
+
+            if (isAnnual) {
+                document.getElementById('teamPrice').textContent = `$${basePrice}`;
+                document.getElementById('teamPeriod').textContent = 'per user/year';
+            } else {
+                document.getElementById('teamPrice').textContent = `$${monthlyBase}`;
+                document.getElementById('teamPeriod').textContent = 'per user/month';
+            }
+
+            // Calculate complimentary seats
+            const complimentarySeats = Math.floor(userCount / 3);
+            const platformCost = isAnnual ? userCount * basePrice : userCount * monthlyBase;
+            const period = isAnnual ? 'year' : 'month';
+            
+            let breakdown = `<div>Platform: ${userCount} × $${isAnnual ? basePrice : monthlyBase} = $${platformCost.toLocaleString()}/${period}</div>`;
+            let totalCost = platformCost;
+            let complimentaryValue = 0;
+
+            if (includeCLP || includeCSTP) {
+                const programsIncluded = [];
+                if (includeCLP) programsIncluded.push('CLP');
+                if (includeCSTP) programsIncluded.push('CSTP');
+                
+                // Show complimentary seats
+                if (complimentarySeats > 0) {
+                    const freeSeatsValue = complimentarySeats * programsIncluded.length * (isAnnual ? 1900 : Math.ceil(1900/12));
+                    complimentaryValue += freeSeatsValue;
+                    breakdown += `<div class="text-green-600 font-medium">FREE: ${complimentarySeats} ${programsIncluded.join(' + ')} seats (worth $${freeSeatsValue.toLocaleString()})</div>`;
+                }
+                
+                // Calculate additional seats needed
+                const additionalSeatsNeeded = Math.max(0, userCount - complimentarySeats);
+                if (additionalSeatsNeeded > 0) {
+                    const additionalCost = additionalSeatsNeeded * programsIncluded.length * (isAnnual ? 950 : Math.ceil(950/12));
+                    breakdown += `<div>Additional seats: ${additionalSeatsNeeded} × ${programsIncluded.length} × $${isAnnual ? 950 : Math.ceil(950/12)} = $${additionalCost.toLocaleString()}</div>`;
+                    totalCost += additionalCost;
+                }
+            }
+
+            breakdown += `<div class="font-semibold mt-2">Total Cost: $${totalCost.toLocaleString()}/${period}</div>`;
+            if (complimentaryValue > 0) {
+                breakdown += `<div class="text-green-600 font-medium">Total Value: $${(totalCost + complimentaryValue).toLocaleString()}/${period}</div>`;
+            }
+
+            document.getElementById('teamBreakdown').innerHTML = breakdown;
+
+            // Update complimentary text
+            if (complimentarySeats > 0) {
+                const programs = [];
+                if (includeCLP || includeCSTP) {
+                    if (includeCLP) programs.push('CLP');
+                    if (includeCSTP) programs.push('CSTP');
+                    document.getElementById('teamComplimentary').textContent = 
+                        `FREE: ${complimentarySeats} ${programs.join(' + ')} seats (worth $${(complimentarySeats * programs.length * 1900).toLocaleString()})`;
+                } else {
+                    document.getElementById('teamComplimentary').textContent = 
+                        `FREE: ${complimentarySeats} CLP + ${complimentarySeats} CSTP seats per 3 users`;
+                }
+            } else {
+                document.getElementById('teamComplimentary').textContent = 'FREE: 1 CLP + 1 CSTP seat per 3 users';
+            }
+        }
+
+        function updateEnterprisePlan(userCount, isAnnual, includeCLP, includeCSTP) {
+            let breakdown = '';
+            
+            if (userCount >= 22) {
+                // Calculate potential savings vs Team plan
+                const teamBaseAnnual = userCount * 588;
+                const complimentarySeats = Math.floor(userCount / 3);
+                const additionalSeatsNeeded = Math.max(0, userCount - complimentarySeats);
+                
+                let teamTotalCost = teamBaseAnnual;
+                if (includeCLP && includeCSTP) {
+                    teamTotalCost += additionalSeatsNeeded * 2 * 950;
+                } else if (includeCLP || includeCSTP) {
+                    teamTotalCost += additionalSeatsNeeded * 950;
+                }
+                
+                const enterprisePrice = 40000;
+                const savings = teamTotalCost - enterprisePrice;
+                
+                if (savings > 0) {
+                    breakdown = `<div class="font-medium text-yellow-300">
+                        <i class="fas fa-dollar-sign mr-1"></i>
+                        Save $${savings.toLocaleString()} vs Team Plan
+                    </div>
+                    <div class="text-sm">Unlimited access for all ${userCount} users</div>`;
+                } else {
+                    breakdown = `<div class="font-medium text-yellow-300">
+                        <i class="fas fa-infinity mr-1"></i>
+                        Unlimited Value for ${userCount} Users
+                    </div>
+                    <div class="text-sm">No per-seat program costs</div>`;
+                }
+            } else {
+                breakdown = `<div class="font-medium text-yellow-300">
+                    <i class="fas fa-rocket mr-1"></i>
+                    Optimal for 22+ Users
+                </div>
+                <div class="text-sm">Unlimited programs & premium features</div>`;
+            }
+            
+            document.getElementById('enterpriseBreakdown').innerHTML = breakdown;
+        }
+
+        // Event listeners
+        userSlider.addEventListener('input', updatePricing);
+        billingToggle.addEventListener('change', updatePricing);
+        clpToggle.addEventListener('change', updatePricing);
+        cstpToggle.addEventListener('change', updatePricing);
+
+        // Initial update
+        updatePricing();
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDnGM92RDEMxHLvPzKj8ul97P%2FRxtXD4pyjEYrYrkGhb1zV79HjzGKvYOvWjMOB4fkQfZ0VJnLHNHEZfWOBYbBKmCZtagz3LQBPaopfQiSHKF7Sz8MzGxkryGpE%2F%2B493DKaiSWm766vZ3detTkSpwO7j%2BCP2JWZYSDuqt6aNxC%2BdA7g8Gqs4bl%2B6YR7CS3tnOUa9LqslCCYj5nmPxG0Zz9Evd%2FFD7At4bhpzN%2BMleYcmbWPvE45RB2MN8QznjBYDE9WXpNRVFi05y18GuMqoGWwXLJM899aBCuQN5gqcAyGu%2FcwxxwatgsP2pvxfaGBFUIEKfZo9FC0PoGTt5t0kOCpBWo%2FNl2QN6i0gSSmXFYVXutPjBWuoU7ldjaf6T6p6s4yhlQ6wXtC0ynhfSBT5zd1JlvmVKHdGxyubufg%2BlhpCr7zau1Yb5tY7ZqYv0EKZl0NZeCWV9wSiXncVUHxnCVn7TrxpfKoxukypIKIjCAqF0qIyPODE3wUmMD1K2rKYdR2gLo3UGfP%2BoBbCUzCyYHi4%3D";
+        window.__genspark_locale = "en-US";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDnGM92RDEMxHLvPzKj8ul97P/RxtXD4pyjEYrYrkGhb1zV79HjzGKvYOvWjMOB4fkQfZ0VJnLHNHEZfWOBYbBKmCZtagz3LQBPaopfQiSHKF7Sz8MzGxkryGpE/+493DKaiSWm766vZ3detTkSpwO7j+CP2JWZYSDuqt6aNxC+dA7g8Gqs4bl+6YR7CS3tnOUa9LqslCCYj5nmPxG0Zz9Evd/FD7At4bhpzN+MleYcmbWPvE45RB2MN8QznjBYDE9WXpNRVFi05y18GuMqoGWwXLJM899aBCuQN5gqcAyGu/cwxxwatgsP2pvxfaGBFUIEKfZo9FC0PoGTt5t0kOCpBWo/Nl2QN6i0gSSmXFYVXutPjBWuoU7ldjaf6T6p6s4yhlQ6wXtC0ynhfSBT5zd1JlvmVKHdGxyubufg+lhpCr7zau1Yb5tY7ZqYv0EKZl0NZeCWV9wSiXncVUHxnCVn7TrxpfKoxukypIKIjCAqF0qIyPODE3wUmMD1K2rKYdR2gLo3UGfP+oBbCUzCyYHi4=";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
