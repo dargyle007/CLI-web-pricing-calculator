@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cyber Leadership Institute - Pricing Calculator</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
     <style>
         .pricing-card {
             transition: all 0.3s ease;
@@ -41,42 +41,48 @@
                 <!-- User Slider -->
                 <div class="bg-white rounded-lg p-6 shadow-lg mb-8 max-w-4xl mx-auto">
                     <div class="mb-6">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Number of Users</label>
+                        <label for="userSlider" class="block text-sm font-medium text-gray-700 mb-2">Number of Users</label>
                         <div class="relative">
-                            <input type="range" id="userSlider" min="1" max="100" value="12" 
+                            <input type="range" id="userSlider" min="1" max="100" value="12"
+                                   aria-label="Select number of users"
+                                   aria-valuemin="1" aria-valuemax="100" aria-valuenow="12"
                                    class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-track">
                             <div class="flex justify-between text-xs text-gray-500 mt-1">
                                 <span>1 user</span>
-                                <span id="currentUsers" class="text-lg font-semibold text-blue-600">12 users</span>
+                                <span id="currentUsers" class="text-lg font-semibold text-blue-600" aria-live="polite">12 users</span>
                                 <span>100 users</span>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Billing Toggle -->
-                    <div class="flex items-center justify-center mb-6">
-                        <span class="mr-3 text-sm font-medium text-gray-700">Monthly</span>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="billingToggle" class="sr-only" checked>
+                    <div class="flex items-center justify-center mb-6" role="group" aria-label="Billing period selection">
+                        <span class="mr-3 text-sm font-medium text-gray-700" id="monthlyLabel">Monthly</span>
+                        <label for="billingToggle" class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="billingToggle" class="sr-only" checked
+                                   role="switch" aria-checked="true"
+                                   aria-label="Toggle between monthly and annual billing">
                             <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600 toggle-switch"></div>
                         </label>
-                        <span class="ml-3 text-sm font-medium text-gray-700">Annual</span>
-                        <span class="ml-2 text-xs text-green-600 font-medium">(Save up to 17%)</span>
+                        <span class="ml-3 text-sm font-medium text-gray-700" id="annualLabel">Annual</span>
+                        <span class="ml-2 text-xs text-green-600 font-medium" aria-label="Annual billing saves up to 17 percent">(Save up to 17%)</span>
                     </div>
                     
                     <!-- Program Toggles -->
-                    <div class="flex flex-wrap justify-center gap-6">
-                        <label class="flex items-center cursor-pointer">
-                            <input type="checkbox" id="clpToggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <div class="flex flex-wrap justify-center gap-6" role="group" aria-label="Optional programs">
+                        <label for="clpToggle" class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="clpToggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                                   aria-label="Include Cyber Leadership Program worth $1,900">
                             <span class="ml-2 text-sm font-medium text-gray-700">
-                                <i class="fas fa-shield-alt text-blue-500 mr-1"></i>
+                                <i class="fas fa-shield-alt text-blue-500 mr-1" aria-hidden="true"></i>
                                 Include CLP Program ($1,900 value)
                             </span>
                         </label>
-                        <label class="flex items-center cursor-pointer">
-                            <input type="checkbox" id="cstpToggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                        <label for="cstpToggle" class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="cstpToggle" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
+                                   aria-label="Include Cyber Security Technical Program worth $1,900">
                             <span class="ml-2 text-sm font-medium text-gray-700">
-                                <i class="fas fa-cogs text-green-500 mr-1"></i>
+                                <i class="fas fa-cogs text-green-500 mr-1" aria-hidden="true"></i>
                                 Include CSTP Program ($1,900 value)
                             </span>
                         </label>
@@ -85,7 +91,7 @@
             </div>
 
             <!-- Pricing Cards -->
-            <div class="grid md:grid-cols-4 gap-8">
+            <section aria-label="Pricing plans" class="grid md:grid-cols-4 gap-8">
                 <!-- Free Plan -->
                 <div id="freeCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative">
                     <div class="text-center mb-6">
@@ -125,13 +131,14 @@
                         </li>
                     </ul>
                     
-                    <button class="w-full bg-gray-100 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors">
+                    <button class="w-full bg-gray-100 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors"
+                            aria-label="Start with Free plan">
                         Start Free
                     </button>
                 </div>
 
                 <!-- Individual Plan -->
-                <div id="individualCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative">
+                <div id="individualCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative" role="article" aria-labelledby="individualPlanTitle">
                     <div class="text-center mb-6">
                         <h3 class="text-xl font-semibold text-gray-900 mb-2">Individual</h3>
                         <div class="text-4xl font-bold text-blue-600 mb-2" id="individualPrice">$240</div>
@@ -169,13 +176,14 @@
                         </li>
                     </ul>
                     
-                    <button class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                    <button class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors"
+                            aria-label="Select Individual plan">
                         Choose Individual
                     </button>
                 </div>
 
                 <!-- Team Plan -->
-                <div id="teamCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative">
+                <div id="teamCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative" role="article" aria-labelledby="teamPlanTitle">
                     <div id="teamBadge" class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-1 rounded-full text-sm font-semibold hidden">
                         BEST VALUE
                     </div>
@@ -217,13 +225,14 @@
                         </li>
                     </ul>
                     
-                    <button class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">
+                    <button class="w-full bg-green-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors"
+                            aria-label="Select Team plan">
                         Choose Team
                     </button>
                 </div>
 
                 <!-- Enterprise Plan -->
-                <div id="enterpriseCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative enterprise-highlight text-white">
+                <div id="enterpriseCard" class="pricing-card bg-white rounded-lg shadow-lg p-6 relative enterprise-highlight text-white" role="article" aria-labelledby="enterprisePlanTitle">
                     <div id="enterpriseBadge" class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-semibold hidden">
                         BEST VALUE
                     </div>
@@ -268,20 +277,49 @@
                         </li>
                     </ul>
                     
-                    <button class="w-full bg-white text-purple-700 font-semibold py-2 px-4 rounded-lg hover:bg-purple-50 transition-colors">
+                    <button class="w-full bg-white text-purple-700 font-semibold py-2 px-4 rounded-lg hover:bg-purple-50 transition-colors"
+                            aria-label="Contact sales for Enterprise plan">
                         Contact Sales
                     </button>
                 </div>
-            </div>
+            </section>
         </div>
     </div>
 
     <script>
+        // Pricing Constants
+        const PRICING = {
+            INDIVIDUAL: {
+                ANNUAL: 240,
+                MONTHLY: 24
+            },
+            TEAM: {
+                ANNUAL: 588,
+                MONTHLY: 49
+            },
+            PROGRAMS: {
+                CLP_FULL_PRICE: 1900,
+                CSTP_FULL_PRICE: 1900,
+                INDIVIDUAL_DISCOUNT: 0.25,  // 25% discount
+                TEAM_DISCOUNT: 0.50          // 50% discount
+            },
+            ENTERPRISE: {
+                FLAT_FEE: 40000,
+                MIN_USERS: 22
+            },
+            TEAM_COMPLIMENTARY_RATIO: 3  // 1 free seat per 3 users
+        };
+
         const userSlider = document.getElementById('userSlider');
         const currentUsers = document.getElementById('currentUsers');
         const billingToggle = document.getElementById('billingToggle');
         const clpToggle = document.getElementById('clpToggle');
         const cstpToggle = document.getElementById('cstpToggle');
+
+        // Helper function for consistent rounding
+        function toMonthlyPrice(annualPrice) {
+            return Math.ceil(annualPrice / 12);
+        }
 
         function updatePricing() {
             const userCount = parseInt(userSlider.value);
@@ -289,14 +327,18 @@
             const includeCLP = clpToggle.checked;
             const includeCSTP = cstpToggle.checked;
 
-            // Update user count display
+            // Update user count display and ARIA attributes
             currentUsers.textContent = userCount === 1 ? '1 user' : `${userCount} users`;
+            userSlider.setAttribute('aria-valuenow', userCount);
+
+            // Update billing toggle ARIA attribute
+            billingToggle.setAttribute('aria-checked', isAnnual ? 'true' : 'false');
 
             // Determine best value
             let bestValue = 'individual';
-            if (userCount >= 22) {
+            if (userCount >= PRICING.ENTERPRISE.MIN_USERS) {
                 bestValue = 'enterprise';
-            } else if (userCount >= 3) {
+            } else if (userCount >= PRICING.TEAM_COMPLIMENTARY_RATIO) {
                 bestValue = 'team';
             }
 
@@ -321,24 +363,24 @@
 
         function updateFreePlan(includeCLP, includeCSTP) {
             let breakdown = '<div>Platform Access: $0</div>';
-            
+
             if (includeCLP) {
-                breakdown += '<div>+ $1,900 CLP (no discount)</div>';
+                breakdown += `<div>+ $${PRICING.PROGRAMS.CLP_FULL_PRICE.toLocaleString()} CLP (no discount)</div>`;
             }
             if (includeCSTP) {
-                breakdown += '<div>+ $1,900 CSTP (no discount)</div>';
+                breakdown += `<div>+ $${PRICING.PROGRAMS.CSTP_FULL_PRICE.toLocaleString()} CSTP (no discount)</div>`;
             }
 
             document.getElementById('freeBreakdown').innerHTML = breakdown;
         }
 
         function updateIndividualPlan(userCount, isAnnual, includeCLP, includeCSTP) {
-            const basePrice = 240;
-            const monthlyBase = 24;
-            const clpPrice = 1425; // 25% discount
-            const cstpPrice = 1425; // 25% discount
-            const clpMonthly = Math.ceil(clpPrice / 12);
-            const cstpMonthly = Math.ceil(cstpPrice / 12);
+            const basePrice = PRICING.INDIVIDUAL.ANNUAL;
+            const monthlyBase = PRICING.INDIVIDUAL.MONTHLY;
+            const clpPrice = PRICING.PROGRAMS.CLP_FULL_PRICE * (1 - PRICING.PROGRAMS.INDIVIDUAL_DISCOUNT);
+            const cstpPrice = PRICING.PROGRAMS.CSTP_FULL_PRICE * (1 - PRICING.PROGRAMS.INDIVIDUAL_DISCOUNT);
+            const clpMonthly = toMonthlyPrice(clpPrice);
+            const cstpMonthly = toMonthlyPrice(cstpPrice);
 
             if (isAnnual) {
                 document.getElementById('individualPrice').textContent = `$${basePrice}`;
@@ -384,8 +426,8 @@
         }
 
         function updateTeamPlan(userCount, isAnnual, includeCLP, includeCSTP) {
-            const basePrice = 588;
-            const monthlyBase = 49;
+            const basePrice = PRICING.TEAM.ANNUAL;
+            const monthlyBase = PRICING.TEAM.MONTHLY;
 
             if (isAnnual) {
                 document.getElementById('teamPrice').textContent = `$${basePrice}`;
@@ -396,7 +438,7 @@
             }
 
             // Calculate complimentary seats
-            const complimentarySeats = Math.floor(userCount / 3);
+            const complimentarySeats = Math.floor(userCount / PRICING.TEAM_COMPLIMENTARY_RATIO);
             const platformCost = isAnnual ? userCount * basePrice : userCount * monthlyBase;
             const period = isAnnual ? 'year' : 'month';
             
@@ -411,16 +453,19 @@
                 
                 // Show complimentary seats
                 if (complimentarySeats > 0) {
-                    const freeSeatsValue = complimentarySeats * programsIncluded.length * (isAnnual ? 1900 : Math.ceil(1900/12));
+                    const programPrice = isAnnual ? PRICING.PROGRAMS.CLP_FULL_PRICE : toMonthlyPrice(PRICING.PROGRAMS.CLP_FULL_PRICE);
+                    const freeSeatsValue = complimentarySeats * programsIncluded.length * programPrice;
                     complimentaryValue += freeSeatsValue;
                     breakdown += `<div class="text-green-600 font-medium">FREE: ${complimentarySeats} ${programsIncluded.join(' + ')} seats (worth $${freeSeatsValue.toLocaleString()})</div>`;
                 }
-                
+
                 // Calculate additional seats needed
                 const additionalSeatsNeeded = Math.max(0, userCount - complimentarySeats);
                 if (additionalSeatsNeeded > 0) {
-                    const additionalCost = additionalSeatsNeeded * programsIncluded.length * (isAnnual ? 950 : Math.ceil(950/12));
-                    breakdown += `<div>Additional seats: ${additionalSeatsNeeded} × ${programsIncluded.length} × $${isAnnual ? 950 : Math.ceil(950/12)} = $${additionalCost.toLocaleString()}</div>`;
+                    const discountedPrice = PRICING.PROGRAMS.CLP_FULL_PRICE * (1 - PRICING.PROGRAMS.TEAM_DISCOUNT);
+                    const programPrice = isAnnual ? discountedPrice : toMonthlyPrice(discountedPrice);
+                    const additionalCost = additionalSeatsNeeded * programsIncluded.length * programPrice;
+                    breakdown += `<div>Additional seats: ${additionalSeatsNeeded} × ${programsIncluded.length} × $${programPrice} = $${additionalCost.toLocaleString()}</div>`;
                     totalCost += additionalCost;
                 }
             }
@@ -438,34 +483,36 @@
                 if (includeCLP || includeCSTP) {
                     if (includeCLP) programs.push('CLP');
                     if (includeCSTP) programs.push('CSTP');
-                    document.getElementById('teamComplimentary').textContent = 
-                        `FREE: ${complimentarySeats} ${programs.join(' + ')} seats (worth $${(complimentarySeats * programs.length * 1900).toLocaleString()})`;
+                    const value = complimentarySeats * programs.length * PRICING.PROGRAMS.CLP_FULL_PRICE;
+                    document.getElementById('teamComplimentary').textContent =
+                        `FREE: ${complimentarySeats} ${programs.join(' + ')} seats (worth $${value.toLocaleString()})`;
                 } else {
-                    document.getElementById('teamComplimentary').textContent = 
-                        `FREE: ${complimentarySeats} CLP + ${complimentarySeats} CSTP seats per 3 users`;
+                    document.getElementById('teamComplimentary').textContent =
+                        `FREE: ${complimentarySeats} CLP + ${complimentarySeats} CSTP seats per ${PRICING.TEAM_COMPLIMENTARY_RATIO} users`;
                 }
             } else {
-                document.getElementById('teamComplimentary').textContent = 'FREE: 1 CLP + 1 CSTP seat per 3 users';
+                document.getElementById('teamComplimentary').textContent = `FREE: 1 CLP + 1 CSTP seat per ${PRICING.TEAM_COMPLIMENTARY_RATIO} users`;
             }
         }
 
         function updateEnterprisePlan(userCount, isAnnual, includeCLP, includeCSTP) {
             let breakdown = '';
-            
-            if (userCount >= 22) {
+
+            if (userCount >= PRICING.ENTERPRISE.MIN_USERS) {
                 // Calculate potential savings vs Team plan
-                const teamBaseAnnual = userCount * 588;
-                const complimentarySeats = Math.floor(userCount / 3);
+                const teamBaseAnnual = userCount * PRICING.TEAM.ANNUAL;
+                const complimentarySeats = Math.floor(userCount / PRICING.TEAM_COMPLIMENTARY_RATIO);
                 const additionalSeatsNeeded = Math.max(0, userCount - complimentarySeats);
-                
+
+                const discountedProgramPrice = PRICING.PROGRAMS.CLP_FULL_PRICE * (1 - PRICING.PROGRAMS.TEAM_DISCOUNT);
                 let teamTotalCost = teamBaseAnnual;
                 if (includeCLP && includeCSTP) {
-                    teamTotalCost += additionalSeatsNeeded * 2 * 950;
+                    teamTotalCost += additionalSeatsNeeded * 2 * discountedProgramPrice;
                 } else if (includeCLP || includeCSTP) {
-                    teamTotalCost += additionalSeatsNeeded * 950;
+                    teamTotalCost += additionalSeatsNeeded * discountedProgramPrice;
                 }
-                
-                const enterprisePrice = 40000;
+
+                const enterprisePrice = PRICING.ENTERPRISE.FLAT_FEE;
                 const savings = teamTotalCost - enterprisePrice;
                 
                 if (savings > 0) {
@@ -484,7 +531,7 @@
             } else {
                 breakdown = `<div class="font-medium text-yellow-300">
                     <i class="fas fa-rocket mr-1"></i>
-                    Optimal for 22+ Users
+                    Optimal for ${PRICING.ENTERPRISE.MIN_USERS}+ Users
                 </div>
                 <div class="text-sm">Unlimited programs & premium features</div>`;
             }
@@ -503,12 +550,3 @@
     </script>
 </body>
 </html>
-    <script id="html_badge_script1">
-        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
-            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDnGM92RDEMxHLvPzKj8ul97P%2FRxtXD4pyjEYrYrkGhb1zV79HjzGKvYOvWjMOB4fkQfZ0VJnLHNHEZfWOBYbBKmCZtagz3LQBPaopfQiSHKF7Sz8MzGxkryGpE%2F%2B493DKaiSWm766vZ3detTkSpwO7j%2BCP2JWZYSDuqt6aNxC%2BdA7g8Gqs4bl%2B6YR7CS3tnOUa9LqslCCYj5nmPxG0Zz9Evd%2FFD7At4bhpzN%2BMleYcmbWPvE45RB2MN8QznjBYDE9WXpNRVFi05y18GuMqoGWwXLJM899aBCuQN5gqcAyGu%2FcwxxwatgsP2pvxfaGBFUIEKfZo9FC0PoGTt5t0kOCpBWo%2FNl2QN6i0gSSmXFYVXutPjBWuoU7ldjaf6T6p6s4yhlQ6wXtC0ynhfSBT5zd1JlvmVKHdGxyubufg%2BlhpCr7zau1Yb5tY7ZqYv0EKZl0NZeCWV9wSiXncVUHxnCVn7TrxpfKoxukypIKIjCAqF0qIyPODE3wUmMD1K2rKYdR2gLo3UGfP%2BoBbCUzCyYHi4%3D";
-        window.__genspark_locale = "en-US";
-        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDnGM92RDEMxHLvPzKj8ul97P/RxtXD4pyjEYrYrkGhb1zV79HjzGKvYOvWjMOB4fkQfZ0VJnLHNHEZfWOBYbBKmCZtagz3LQBPaopfQiSHKF7Sz8MzGxkryGpE/+493DKaiSWm766vZ3detTkSpwO7j+CP2JWZYSDuqt6aNxC+dA7g8Gqs4bl+6YR7CS3tnOUa9LqslCCYj5nmPxG0Zz9Evd/FD7At4bhpzN+MleYcmbWPvE45RB2MN8QznjBYDE9WXpNRVFi05y18GuMqoGWwXLJM899aBCuQN5gqcAyGu/cwxxwatgsP2pvxfaGBFUIEKfZo9FC0PoGTt5t0kOCpBWo/Nl2QN6i0gSSmXFYVXutPjBWuoU7ldjaf6T6p6s4yhlQ6wXtC0ynhfSBT5zd1JlvmVKHdGxyubufg+lhpCr7zau1Yb5tY7ZqYv0EKZl0NZeCWV9wSiXncVUHxnCVn7TrxpfKoxukypIKIjCAqF0qIyPODE3wUmMD1K2rKYdR2gLo3UGfP+oBbCUzCyYHi4=";
-    </script>
-    
-    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
-    
